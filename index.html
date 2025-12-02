@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Password Manager</title>
+</head>
+<body>
+    <h1>PassMan</h1>
+
+    <div id="unlock">
+        <input id="master" type="password" placeholder="Master Password">
+        <button id="unlockBtn">Unlock</button>
+    </div>
+
+    <div id="app" style="display:none;">
+        <h2>Entries</h2>
+        <button id="newEntryBtn">New Entry</button>
+        <ul id="entries"></ul>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+</body>
+</html>
