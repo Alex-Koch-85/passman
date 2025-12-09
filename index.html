@@ -1,23 +1,45 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="UTF-8">
-    <title>Password Manager</title>
+  <meta charset="UTF-8">
+  <title>PassMan v1</title>
+  <style>
+    .hidden { display: none; }
+    #entry-list li { margin: 5px 0; }
+  </style>
 </head>
 <body>
-    <h1>PassMan</h1>
+  <h1>PassMan v1</h1>
 
-    <div id="unlock">
-        <input id="master" type="password" placeholder="Master Password">
-        <button id="unlockBtn">Unlock</button>
-    </div>
+  <!-- LOGIN VIEW -->
+  <div id="login-view">
+      <input id="master" type="password" placeholder="Master Password">
+      <button id="unlock">Unlock</button>
+      <p id="status"></p>
+  </div>
 
-    <div id="app" style="display:none;">
-        <h2>Entries</h2>
-        <button id="newEntryBtn">New Entry</button>
-        <ul id="entries"></ul>
-    </div>
+  <!-- VAULT VIEW -->
+  <div id="vault-view" class="hidden">
+      <h2>Vault</h2>
 
-    <script type="module" src="./app.js"></script>
+      <button id="add-entry-btn">Add Entry</button>
+      <button id="lock">Lock</button>
+
+      <ul id="entry-list"></ul>
+  </div>
+
+
+  <!-- ENTRY FORM (POPUP) -->
+  <div id="entry-form" class="hidden">
+      <h3>Add Entry</h3>
+      <input id="entry-name" placeholder="Name"><br>
+      <input id="entry-username" placeholder="Username"><br>
+      <input id="entry-password" placeholder="Password"><br>
+      <button id="entry-save">Save</button>
+      <button id="entry-cancel">Cancel</button>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
