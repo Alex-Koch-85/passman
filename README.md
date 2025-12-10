@@ -1,20 +1,30 @@
 # PassMan – Local Password Manager
 
+**Version: 1.0**
+
+**Created by: Alexander Koch**
+
+**Github: https://github.com/Alex-Koch-85/**
+
+**Video Demo: xxx (YouTube)**
+
+
+
 **CS50 Final Project**
 
-A simple, local password manager that stores all entries encrypted and runs entirely in the browser.
+A simple, local password manager that stores all entries in encrypted form and runs entirely in the browser.
 Encryption is done using **AES-GCM**, and the master key is derived from the master password using **PBKDF2**.
 
 ---
 
-## 📌 Features
+## Features
 
 * **Login / Unlock** with a master password
 * **Vault View**:
 
   * Display entries (Name + Username)
-  * Show / Hide password
-  * Copy password to clipboard
+  * Show / Hide password (default: password is hidden)
+  * Copy password to clipboard (indicates successful copy with changed button text ("copied!") for a certain time)
   * Add new entries
   * Edit entries (Username & Password)
   * Delete entries
@@ -23,7 +33,7 @@ Encryption is done using **AES-GCM**, and the master key is derived from the mas
 
 ---
 
-## ⚙️ Installation & Usage
+## Installation & Usage
 
 1. **Clone the repository / download the files**
 2. **Start a local server** (recommended):
@@ -44,12 +54,12 @@ http://localhost:8000/index.html
 6. Lock the vault: click “Lock” → master key cleared, login view reappears
 
 > ⚠️ Note:
-> Opening the app via `file://` may create a separate LocalStorage area.
+> Opening the app via `file://` directly in your browser without a server, may create a separate `localStorage` area.
 > This can result in separate vaults. For consistent use, **always run via a local server**.
 
 ---
 
-## 🔐 Technical Details
+## Technical Details
 
 * **Master Key**: derived via PBKDF2 from master password + salt
 * **Salt**: 16 random bytes, stored in LocalStorage (`vault_salt`)
@@ -72,7 +82,7 @@ http://localhost:8000/index.html
 
 ---
 
-## 🖥️ Usage Concept (for CS50)
+## Usage Concept (for CS50)
 
 * **Server-based (`http://localhost:8000`) recommended**:
 
@@ -82,7 +92,7 @@ http://localhost:8000/index.html
 
 ---
 
-## 📂 File Structure
+## File Structure
 
 ```
 index.html       ← Main page
@@ -93,7 +103,32 @@ README.md        ← Project description
 
 ---
 
-## ✅ Summary
+### index.html
+
+Displays a simple login view with a hidden vault view and a hidden entry form. Scripts app.js and storage.js are implemented via the `script src` tag.
+
+### app.js
+
+Main logic in JavaScript. Unlocking via a master password. This combined with a salt and PBKDF2 encryption algorithm creates a master key (200.000 iterations used). With this master key, the vault can be decrypted.
+After that the UI logic hides the login view and removes the hidden tag from the vault view. A `renderEntries()` function renders the entries of the vault via li tags.
+Every entry has a Name (for example Github) and a Username (login name) and the password. The password has the `display:none` style attribute, for safety reasons. But it can be shown through the show button.
+The password can be copied to the clipboard (successful copy will be indicated by rendering a "copied!" text on the button for a short time period).
+Every entry can be edited (username and/or password).
+New entries can be added.
+At the end you can lock (logout) the vault.
+All those functionalities are implemented through separate functions (show/hide password, copy password, edit entry, delete entry, add entry and lock).
+
+**Storage/Crypto**:
+At the beginning I was considering using Argon2 with WASM.
+But in the end I chose PBKDF2, becuase it's more pragmatic and easier to implement. It runs natively in the browser, there are no other dependencies and WebCrypto is running stable and safe.
+Argon2 on the other hand would be more complex to implement, with more code, more dependencies and also more RAM usage (where it's restricted in the browser), which would be a performance trade-off.
+For the scope and goals of a CS50 final project, PBKDF2 offers an excellent balance between security, simplicity, and browser compatibility.
+
+### storage.js
+
+Outsourced functions to create and load the salt and create and load the vault.
+
+## Summary
 
 PassMan is a **simple, secure, local password manager** that encrypts all entries and works entirely client-side.
 The app demonstrates:
