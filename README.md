@@ -6,11 +6,10 @@
 
 **Github: https://github.com/Alex-Koch-85/**
 
-**Video Demo: xxx (YouTube)**
+**edX: Alex Koch (alexkochyt@gmail.com)**
 
 
-
-**CS50 Final Project**
+**CS50 Final Project 2025**
 
 A simple, local password manager that stores all entries in encrypted form and runs entirely in the browser.
 Encryption is done using **AES-GCM**, and the master key is derived from the master password using **PBKDF2**.
@@ -127,6 +126,17 @@ For the scope and goals of a CS50 final project, PBKDF2 offers an excellent bala
 ### storage.js
 
 Outsourced functions to create and load the salt and create and load the vault.
+
+---
+
+## Additional Features for the future
+
+* Export function to be able to use the vault on different computers
+* Account management, so that different persons with different accounts can use the program on the same computer
+* Better encryption (perhaps Argon2(WASM)) so that it would be safer to also use for sensitive accounts like banking, etc.
+* 2 factor authentication for sensitive passwords (like banking, google, etc)
+
+---
 
 ## Summary
 
